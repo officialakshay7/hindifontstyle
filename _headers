@@ -28,6 +28,9 @@
 /robots.txt
   Cache-Control: public, max-age=86400
 
+/404.html
+  X-Robots-Tag: noindex, nofollow
+
 # Keep the preview deployment (*.pages.dev) out of Google; the custom domain is canonical
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

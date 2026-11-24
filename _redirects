@@ -4,6 +4,7 @@
 # Trailing slash normalisation
 /blog              /blog/              301
 /fonts             /fonts/             301
+/tools             /tools/             301
 /pages             /pages/             301
 
 # Common short URLs people might guess
