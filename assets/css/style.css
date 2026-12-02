@@ -12,7 +12,7 @@
   --ink: #1C1917;
   --ink-2: #3D3830;
   --ink-3: #6B6459;
-  --ink-4: #9A9189;
+  --ink-4: #6E665E;
   --red: #CD2C58;
   --red-pale: #F9E8EC;
   --red-mid: #E8A0B0;
@@ -117,7 +117,7 @@ textarea:focus-visible {
 }
 
 .nav-logo .dot {
-  color: var(--ink-4);
+  color: rgba(255, 255, 255, .45);
   font-size: .8rem;
   margin: 0 2px;
 }
@@ -2522,5 +2522,64 @@ body.cookie-open .wa-channel-btn {
 
   .wa-icon img {
     width: 28px;
+  }
+}
+
+/* ── Responsive grid utilities (replace fixed inline grids) ── */
+.grid-2-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.grid-2-col-wide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.grid-contact {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 3rem;
+  align-items: start;
+}
+
+.grid-4-col {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .4rem;
+  font-size: .82rem;
+}
+
+.featured-blog-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: var(--ink);
+  border-radius: var(--r);
+  overflow: hidden;
+  text-decoration: none;
+  transition: .2s;
+}
+
+@media (max-width: 768px) {
+  .grid-2-col,
+  .grid-2-col-wide,
+  .grid-contact,
+  .featured-blog-card {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-2-col-wide,
+  .grid-contact {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid-4-col {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

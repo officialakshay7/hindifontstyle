@@ -253,3 +253,26 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
   else show();
 })();
+
+/* Shared clipboard helper with textarea fallback and button feedback */
+window.hfsCopy = async function (txt, btn, resetLabel) {
+  if (!txt) return false;
+  try {
+    await navigator.clipboard.writeText(txt);
+  } catch (e) {
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+  if (btn) {
+    var orig = resetLabel || btn.textContent;
+    btn.textContent = '✓ Copied!';
+    setTimeout(function () { btn.textContent = orig; }, 2000);
+  }
+  return true;
+};

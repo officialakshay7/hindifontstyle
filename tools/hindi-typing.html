@@ -29,7 +29,7 @@
   <link rel="canonical" href="https://hindifontstyle.co.in/tools/hindi-typing">
   <link rel="icon" href="/assets/img/favicon/favicon.ico" sizes="any">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=4">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Noto+Sans+Devanagari:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -282,6 +282,8 @@
         <a href="/#generator">Generate Fonts →</a>
       </div></nav>
 
+  <main id="main-content">
+
   <div class="tool-hero">
     <div class="tool-hero-inner">
       <nav class="breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Hindi Typing Tool</nav>
@@ -303,9 +305,9 @@
         <div class="tool-output" id="typingOutput" style="min-height:80px">नमस्ते भारत</div>
       </div>
       <div class="tool-btns">
-        <button class="tool-btn" onclick="copyTyping()">📋 Copy Hindi Text</button>
-        <button class="tool-btn tool-btn-ghost" onclick="clearTyping()">Clear</button>
-        <button class="tool-btn tool-btn-ghost" onclick="speakHindi()">🔊 Listen</button>
+        <button type="button" class="tool-btn" onclick="copyTyping(this)">📋 Copy Hindi Text</button>
+        <button type="button" class="tool-btn tool-btn-ghost" onclick="clearTyping()">Clear</button>
+        <button type="button" class="tool-btn tool-btn-ghost" onclick="speakHindi()">🔊 Listen</button>
       </div>
       <div style="margin-top:.75rem;font-size:.78rem;color:var(--ink-4)">
         💡 Tip: Type "aa" for आ, "ii" for ई, "sh" for श, "kh" for ख, "gh" for घ
@@ -314,8 +316,8 @@
 
     <div
       style="background:var(--cream);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem;margin-bottom:1.5rem">
-      <h3 style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:.6rem">Common Words Quick Reference
-      </h3>
+      <h2 style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:.6rem">Common Words Quick Reference
+      </h2>
       <div style="display:flex;flex-wrap:wrap;gap:.4rem" id="quickWords">
         <button onclick="insertWord('namaste')"
           style="font-size:.78rem;padding:3px 10px;border:1px solid var(--border);border-radius:3px;background:#fff;cursor:pointer;color:var(--ink)">namaste
@@ -396,6 +398,8 @@
       data-ad-slot="3393187733"></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
+  </main>
+
   <footer role="contentinfo" class="">
       <div class="footer-inner">
         <div class="footer-top">
@@ -446,7 +450,7 @@
           <span>Fonts open-source · OFL &amp; Apache 2.0</span>
         </div>
       </div></footer>
-  <script src="/assets/js/shared.js?v=3" defer></script>
+  <script src="/assets/js/shared.js?v=4" defer></script>
   <script src="/assets/js/hinglish.js?v=2"></script>
   <script>
     (function () { var loaded = false; function loadGA() { if (loaded) return; loaded = true; var s = document.createElement('script'); s.src = 'https://www.googletagmanager.com/gtag/js?id=G-939TE05121'; s.async = true; document.head.appendChild(s); window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('consent', 'default', { analytics_storage: window.hfsConsentAll ? 'granted' : 'denied', ad_storage: window.hfsConsentAll ? 'granted' : 'denied', ad_user_data: window.hfsConsentAll ? 'granted' : 'denied', ad_personalization: window.hfsConsentAll ? 'granted' : 'denied' }); gtag('js', new Date()); gtag('config', 'G-939TE05121', { 'transport_type': 'beacon', 'send_page_view': true }); window.gtag = gtag; } window.addEventListener('scroll', loadGA, { once: true, passive: true }); window.addEventListener('click', loadGA, { once: true, passive: true }); window.addEventListener('touchstart', loadGA, { once: true, passive: true }); setTimeout(loadGA, 5000); })();
@@ -457,10 +461,9 @@
       var inp = document.getElementById('typingInput').value;
       document.getElementById('typingOutput').textContent = inp.trim() ? HFSTranslit.text(inp) : '';
     }
-    async function copyTyping() {
+    function copyTyping(btn) {
       var txt = document.getElementById('typingOutput').textContent;
-      try { await navigator.clipboard.writeText(txt); } catch (e) { var t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); }
-      var btn = event.target; btn.textContent = '✓ Copied!'; setTimeout(function () { btn.textContent = '📋 Copy Hindi Text'; }, 2000);
+      if (window.hfsCopy) window.hfsCopy(txt, btn, '📋 Copy Hindi Text');
     }
     function clearTyping() {
       document.getElementById('typingInput').value = '';

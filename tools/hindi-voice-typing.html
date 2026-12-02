@@ -29,7 +29,7 @@
   <link rel="canonical" href="https://hindifontstyle.co.in/tools/hindi-voice-typing">
   <link rel="icon" href="/assets/img/favicon/favicon.ico" sizes="any">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=4">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Noto+Sans+Devanagari:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -282,6 +282,8 @@
         <a href="/#generator">Generate Fonts →</a>
       </div></nav>
 
+  <main id="main-content">
+
   <div class="tool-hero">
     <div class="tool-hero-inner">
       <nav class="breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Hindi Voice Typing</nav>
@@ -309,11 +311,11 @@
       <div id="voiceOutput" class="tool-output" style="min-height:120px;white-space:pre-wrap;line-height:2"
         contenteditable="true">Your spoken Hindi will appear here...</div>
       <div class="tool-btns">
-        <button class="tool-btn" onclick="copyVoice()">📋 Copy Text</button>
-        <button class="tool-btn tool-btn-ghost"
+        <button type="button" class="tool-btn" onclick="copyVoice(this)">📋 Copy Text</button>
+        <button type="button" class="tool-btn tool-btn-ghost"
           onclick="document.getElementById('voiceOutput').textContent=''">Clear</button>
-        <button class="tool-btn tool-btn-ghost" onclick="speakText()">🔊 Play Back</button>
-        <button class="tool-btn tool-btn-ghost" onclick="openInGenerator()">✨ Style It</button>
+        <button type="button" class="tool-btn tool-btn-ghost" onclick="speakText()">🔊 Play Back</button>
+        <button type="button" class="tool-btn tool-btn-ghost" onclick="openInGenerator()">✨ Style It</button>
       </div>
     </div>
 
@@ -376,6 +378,8 @@
       data-ad-slot="3393187733"></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
+  </main>
+
   <footer role="contentinfo" class="">
       <div class="footer-inner">
         <div class="footer-top">
@@ -426,7 +430,7 @@
           <span>Fonts open-source · OFL &amp; Apache 2.0</span>
         </div>
       </div></footer>
-  <script src="/assets/js/shared.js?v=3" defer></script>
+  <script src="/assets/js/shared.js?v=4" defer></script>
   <script>
     (function () { var loaded = false; function loadGA() { if (loaded) return; loaded = true; var s = document.createElement('script'); s.src = 'https://www.googletagmanager.com/gtag/js?id=G-939TE05121'; s.async = true; document.head.appendChild(s); window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('consent', 'default', { analytics_storage: window.hfsConsentAll ? 'granted' : 'denied', ad_storage: window.hfsConsentAll ? 'granted' : 'denied', ad_user_data: window.hfsConsentAll ? 'granted' : 'denied', ad_personalization: window.hfsConsentAll ? 'granted' : 'denied' }); gtag('js', new Date()); gtag('config', 'G-939TE05121', { 'transport_type': 'beacon', 'send_page_view': true }); window.gtag = gtag; } window.addEventListener('scroll', loadGA, { once: true, passive: true }); window.addEventListener('click', loadGA, { once: true, passive: true }); window.addEventListener('touchstart', loadGA, { once: true, passive: true }); setTimeout(loadGA, 5000); })();
   </script>
@@ -451,7 +455,7 @@
         document.getElementById('voiceStatus').textContent = 'Error: ' + e.error + '. Check microphone permissions.';
         stopVoice();
       };
-      r.onend = function () { if (listening) r.start(); };
+      r.onend = function () { if (listening) { try { r.start(); } catch (err) { stopVoice(); } } };
       return r;
     }
     function toggleVoice() {
@@ -475,20 +479,24 @@
       document.getElementById('voiceBtn').textContent = '🎤';
       document.getElementById('voiceStatus').textContent = 'Click the microphone and speak in Hindi';
     }
-    async function copyVoice() {
-      var txt = document.getElementById('voiceOutput').textContent;
-      try { await navigator.clipboard.writeText(txt); } catch (e) { }
-      var btn = event.target; btn.textContent = '✓ Copied!'; setTimeout(function () { btn.textContent = '📋 Copy Text'; }, 2000);
+    function getVoiceText() {
+      var txt = document.getElementById('voiceOutput').textContent.trim();
+      return txt === 'Your spoken Hindi will appear here...' ? '' : txt;
+    }
+    function copyVoice(btn) {
+      var txt = getVoiceText();
+      if (txt && window.hfsCopy) window.hfsCopy(txt, btn, '📋 Copy Text');
     }
     function speakText() {
-      var txt = document.getElementById('voiceOutput').textContent;
+      var txt = getVoiceText();
       if (!txt) return;
       var u = new SpeechSynthesisUtterance(txt); u.lang = 'hi-IN'; u.rate = 0.9;
       window.speechSynthesis.speak(u);
     }
     function openInGenerator() {
-      var txt = document.getElementById('voiceOutput').textContent;
-      window.open('/#generator?text=' + encodeURIComponent(txt), '_blank');
+      var txt = getVoiceText();
+      var url = txt ? '/?text=' + encodeURIComponent(txt) + '#generator' : '/#generator';
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
   </script>
 </body>

@@ -29,7 +29,7 @@
   <link rel="canonical" href="https://hindifontstyle.co.in/tools/hindi-to-english">
   <link rel="icon" href="/assets/img/favicon/favicon.ico" sizes="any">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=4">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Noto+Sans+Devanagari:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -282,6 +282,8 @@
         <a href="/#generator">Generate Fonts →</a>
       </div></nav>
 
+  <main id="main-content">
+
   <div class="tool-hero">
     <div class="tool-hero-inner">
       <nav class="breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Hindi to English Translation</nav>
@@ -295,23 +297,23 @@
   <div class="tool-wrap">
 
     <div class="tool-box">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+      <div class="grid-2-col">
         <div>
-          <span class="tool-label">Hindi (Devanagari)</span>
+          <span class="tool-label" id="srcLangLabel">Hindi (Devanagari)</span>
           <textarea class="tool-textarea" id="transHindi" rows="6" placeholder="यहाँ हिंदी लिखें..."
             oninput="autoTranslate()">नमस्ते, आप कैसे हैं?</textarea>
         </div>
         <div>
-          <span class="tool-label">English Translation</span>
+          <span class="tool-label" id="dstLangLabel">English Translation</span>
           <div class="tool-output" id="transEnglish" style="min-height:110px">Hello, how are you?</div>
         </div>
       </div>
 
       <div style="display:flex;justify-content:center;gap:.75rem;margin-top:.75rem;flex-wrap:wrap">
-        <button class="tool-btn" onclick="doTranslate()">🔄 Translate</button>
-        <button class="tool-btn tool-btn-ghost" onclick="swapLang()">⇄ Swap</button>
-        <button class="tool-btn tool-btn-ghost" onclick="copyTrans()">📋 Copy Translation</button>
-        <button class="tool-btn tool-btn-ghost" onclick="speakTrans()">🔊 Listen</button>
+        <button type="button" class="tool-btn" onclick="doTranslate()">🔄 Translate</button>
+        <button type="button" class="tool-btn tool-btn-ghost" onclick="swapLang()">⇄ Swap</button>
+        <button type="button" class="tool-btn tool-btn-ghost" onclick="copyTrans(this)">📋 Copy Translation</button>
+        <button type="button" class="tool-btn tool-btn-ghost" onclick="speakTrans()">🔊 Listen</button>
       </div>
     </div>
 
@@ -324,7 +326,7 @@
     </div>
 
     <div class="tool-box" style="background:var(--cream)">
-      <h3 style="font-size:.9rem;font-weight:600;color:var(--ink);margin-bottom:.75rem">Quick Translation Examples</h3>
+      <h2 style="font-size:.9rem;font-weight:600;color:var(--ink);margin-bottom:.75rem">Quick Translation Examples</h2>
       <div style="display:flex;flex-wrap:wrap;gap:.4rem">
         <button onclick="setExample('नमस्ते','Hello')"
           style="font-size:.78rem;padding:4px 10px;border:1px solid var(--border);border-radius:3px;background:#fff;cursor:pointer">नमस्ते</button>
@@ -392,6 +394,8 @@
       data-ad-slot="3393187733"></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
+  </main>
+
   <footer role="contentinfo" class="">
       <div class="footer-inner">
         <div class="footer-top">
@@ -442,7 +446,7 @@
           <span>Fonts open-source · OFL &amp; Apache 2.0</span>
         </div>
       </div></footer>
-  <script src="/assets/js/shared.js?v=3" defer></script>
+  <script src="/assets/js/shared.js?v=4" defer></script>
   <script>
     (function () { var loaded = false; function loadGA() { if (loaded) return; loaded = true; var s = document.createElement('script'); s.src = 'https://www.googletagmanager.com/gtag/js?id=G-939TE05121'; s.async = true; document.head.appendChild(s); window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('consent', 'default', { analytics_storage: window.hfsConsentAll ? 'granted' : 'denied', ad_storage: window.hfsConsentAll ? 'granted' : 'denied', ad_user_data: window.hfsConsentAll ? 'granted' : 'denied', ad_personalization: window.hfsConsentAll ? 'granted' : 'denied' }); gtag('js', new Date()); gtag('config', 'G-939TE05121', { 'transport_type': 'beacon', 'send_page_view': true }); window.gtag = gtag; } window.addEventListener('scroll', loadGA, { once: true, passive: true }); window.addEventListener('click', loadGA, { once: true, passive: true }); window.addEventListener('touchstart', loadGA, { once: true, passive: true }); setTimeout(loadGA, 5000); })();
   </script>
@@ -456,6 +460,9 @@
       'मित्र': 'Friend', 'विद्यालय': 'School', 'घर': 'Home', 'पानी': 'Water',
       'खाना': 'Food', 'समय': 'Time', 'दिन': 'Day', 'रात': 'Night', 'सूर्य': 'Sun',
     };
+    var QUICK_REV = {};
+    Object.keys(QUICK).forEach(function (k) { QUICK_REV[QUICK[k].toLowerCase()] = k; });
+    var transDir = 'hi-en';
     var autoTimer = null;
     function autoTranslate() {
       clearTimeout(autoTimer);
@@ -463,38 +470,49 @@
     }
     async function doTranslate() {
       var src = document.getElementById('transHindi').value.trim();
-      if (!src) { document.getElementById('transEnglish').textContent = ''; return; }
       var out = document.getElementById('transEnglish');
+      if (!src) { out.textContent = ''; return; }
       out.textContent = 'Translating...';
-      if (QUICK[src]) { out.textContent = QUICK[src]; return; }
+      if (transDir === 'hi-en' && QUICK[src]) { out.textContent = QUICK[src]; return; }
+      if (transDir === 'en-hi' && QUICK_REV[src.toLowerCase()]) { out.textContent = QUICK_REV[src.toLowerCase()]; return; }
+      var sl = transDir === 'hi-en' ? 'hi' : 'en';
+      var tl = transDir === 'hi-en' ? 'en' : 'hi';
       try {
-        var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=hi&tl=en&dt=t&q=' + encodeURIComponent(src);
+        var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + sl + '&tl=' + tl + '&dt=t&q=' + encodeURIComponent(src);
         var r = await fetch(url);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
         var d = await r.json();
-        var result = d[0].map(function (s) { return s[0]; }).join('');
-        out.textContent = result;
+        out.textContent = d[0].map(function (s) { return s[0]; }).join('');
       } catch (e) {
         out.textContent = 'Translation unavailable. Try translate.google.com for this text.';
       }
     }
     function swapLang() {
-      var hi = document.getElementById('transHindi').value;
-      var en = document.getElementById('transEnglish').textContent;
-      document.getElementById('transHindi').value = en;
-      document.getElementById('transEnglish').textContent = hi;
+      var inpEl = document.getElementById('transHindi');
+      var outEl = document.getElementById('transEnglish');
+      var hi = inpEl.value;
+      var en = outEl.textContent;
+      transDir = transDir === 'hi-en' ? 'en-hi' : 'hi-en';
+      document.getElementById('srcLangLabel').textContent = transDir === 'hi-en' ? 'Hindi (Devanagari)' : 'English';
+      document.getElementById('dstLangLabel').textContent = transDir === 'hi-en' ? 'English Translation' : 'Hindi Translation (Devanagari)';
+      inpEl.placeholder = transDir === 'hi-en' ? 'यहाँ हिंदी लिखें...' : 'Type English text here...';
+      inpEl.value = en;
+      outEl.textContent = hi;
+      if (en.trim()) doTranslate();
     }
-    async function copyTrans() {
+    function copyTrans(btn) {
       var txt = document.getElementById('transEnglish').textContent;
-      try { await navigator.clipboard.writeText(txt); } catch (e) { }
-      var btn = event.target; btn.textContent = '✓ Copied!'; setTimeout(function () { btn.textContent = '📋 Copy Translation'; }, 2000);
+      if (window.hfsCopy) window.hfsCopy(txt, btn, '📋 Copy Translation');
     }
     function speakTrans() {
       var txt = document.getElementById('transEnglish').textContent;
       if (!txt) return;
-      var u = new SpeechSynthesisUtterance(txt); u.lang = 'en-IN';
+      var u = new SpeechSynthesisUtterance(txt);
+      u.lang = transDir === 'hi-en' ? 'en-IN' : 'hi-IN';
       window.speechSynthesis.speak(u);
     }
     function setExample(hi, en) {
+      if (transDir !== 'hi-en') swapLang();
       document.getElementById('transHindi').value = hi;
       document.getElementById('transEnglish').textContent = en;
     }

@@ -29,7 +29,7 @@
   <link rel="canonical" href="https://hindifontstyle.co.in/tools/hindi-word-counter">
   <link rel="icon" href="/assets/img/favicon/favicon.ico" sizes="any">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=4">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Noto+Sans+Devanagari:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -282,6 +282,8 @@
         <a href="/#generator">Generate Fonts →</a>
       </div></nav>
 
+  <main id="main-content">
+
   <div class="tool-hero">
     <div class="tool-hero-inner">
       <nav class="breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Hindi Word Counter</nav>
@@ -299,9 +301,9 @@
       <textarea class="tool-textarea" id="wcInput" placeholder="यहाँ हिंदी या English टेक्स्ट पेस्ट करें..." rows="6"
         oninput="doCount()" style="min-height:140px"></textarea>
       <div class="tool-btns">
-        <button class="tool-btn tool-btn-ghost"
+        <button type="button" class="tool-btn tool-btn-ghost"
           onclick="document.getElementById('wcInput').value='';doCount()">Clear</button>
-        <button class="tool-btn tool-btn-ghost" onclick="copyStats()">📋 Copy Stats</button>
+        <button type="button" class="tool-btn tool-btn-ghost" onclick="copyStats(this)">📋 Copy Stats</button>
       </div>
     </div>
 
@@ -333,7 +335,7 @@
     </div>
 
     <div class="tool-box" style="margin-top:1.5rem">
-      <h3 style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:.75rem">Platform Character Limits</h3>
+      <h2 style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:.75rem">Platform Character Limits</h2>
       <div id="limitBars"></div>
     </div>
 
@@ -391,6 +393,8 @@
       data-ad-slot="3393187733"></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
+  </main>
+
   <footer role="contentinfo" class="">
       <div class="footer-inner">
         <div class="footer-top">
@@ -441,7 +445,7 @@
           <span>Fonts open-source · OFL &amp; Apache 2.0</span>
         </div>
       </div></footer>
-  <script src="/assets/js/shared.js?v=3" defer></script>
+  <script src="/assets/js/shared.js?v=4" defer></script>
   <script>
     (function () { var loaded = false; function loadGA() { if (loaded) return; loaded = true; var s = document.createElement('script'); s.src = 'https://www.googletagmanager.com/gtag/js?id=G-939TE05121'; s.async = true; document.head.appendChild(s); window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('consent', 'default', { analytics_storage: window.hfsConsentAll ? 'granted' : 'denied', ad_storage: window.hfsConsentAll ? 'granted' : 'denied', ad_user_data: window.hfsConsentAll ? 'granted' : 'denied', ad_personalization: window.hfsConsentAll ? 'granted' : 'denied' }); gtag('js', new Date()); gtag('config', 'G-939TE05121', { 'transport_type': 'beacon', 'send_page_view': true }); window.gtag = gtag; } window.addEventListener('scroll', loadGA, { once: true, passive: true }); window.addEventListener('click', loadGA, { once: true, passive: true }); window.addEventListener('touchstart', loadGA, { once: true, passive: true }); setTimeout(loadGA, 5000); })();
   </script>
@@ -474,13 +478,12 @@
         return '<div style="margin-bottom:.75rem"><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.25rem"><span style="color:var(--ink)">' + l.name + '</span><span style="color:' + (over ? 'var(--red)' : 'var(--ink-3)') + '">' + chars + ' / ' + l.limit + '</span></div><div style="height:6px;background:var(--border);border-radius:3px"><div style="height:100%;width:' + pct + '%;background:' + (over ? 'var(--red)' : l.color) + ';border-radius:3px;transition:.3s"></div></div></div>';
       }).join('');
     }
-    async function copyStats() {
+    function copyStats(btn) {
       var txt = 'Words: ' + document.getElementById('wcWords').textContent +
         '\nCharacters: ' + document.getElementById('wcChars').textContent +
         '\nSentences: ' + document.getElementById('wcSentences').textContent +
         '\nParagraphs: ' + document.getElementById('wcParas').textContent;
-      try { await navigator.clipboard.writeText(txt); } catch (e) { }
-      var btn = event.target; btn.textContent = '✓ Copied!'; setTimeout(function () { btn.textContent = '📋 Copy Stats'; }, 2000);
+      if (window.hfsCopy) window.hfsCopy(txt, btn, '📋 Copy Stats');
     }
     doCount();
   </script>

@@ -345,5 +345,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   })();
 
+  /* Pre-fill from ?text=... or #generator?text=... (e.g. from Voice Typing tool) */
+  (function applyQueryText() {
+    var q = window.location.search;
+    if (!q && window.location.hash.indexOf('?') !== -1) {
+      q = window.location.hash.slice(window.location.hash.indexOf('?'));
+    }
+    var t = q ? new URLSearchParams(q).get('text') : null;
+    if (t && !inp.value.trim()) inp.value = t;
+  })();
+
   render();
 });

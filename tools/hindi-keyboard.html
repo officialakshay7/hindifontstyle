@@ -31,7 +31,7 @@
   <link rel="canonical" href="https://hindifontstyle.co.in/tools/hindi-keyboard">
   <link rel="icon" href="/assets/img/favicon/favicon.ico" sizes="any">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=4">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Noto+Sans+Devanagari:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -284,6 +284,8 @@
         <a href="/#generator">Generate Fonts →</a>
       </div></nav>
 
+  <main id="main-content">
+
   <div class="tool-hero">
     <div class="tool-hero-inner">
       <nav class="breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Hindi Keyboard Online</nav>
@@ -302,10 +304,10 @@
         style="min-height:80px;cursor:text;line-height:2;font-size:1.2rem" onclick="this.focus()">यहाँ टेक्स्ट दिखेगा...
       </div>
       <div class="tool-btns">
-        <button class="tool-btn" onclick="copyKB()">📋 Copy</button>
-        <button class="tool-btn tool-btn-ghost"
+        <button type="button" class="tool-btn" onclick="copyKB(this)">📋 Copy</button>
+        <button type="button" class="tool-btn tool-btn-ghost"
           onclick="document.getElementById('kbOutput').textContent=''">Clear</button>
-        <button class="tool-btn tool-btn-ghost" onclick="speakKB()">🔊 Listen</button>
+        <button type="button" class="tool-btn tool-btn-ghost" onclick="speakKB()">🔊 Listen</button>
       </div>
     </div>
 
@@ -379,6 +381,8 @@
       data-ad-slot="3393187733"></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
+  </main>
+
   <footer role="contentinfo" class="">
       <div class="footer-inner">
         <div class="footer-top">
@@ -429,7 +433,7 @@
           <span>Fonts open-source · OFL &amp; Apache 2.0</span>
         </div>
       </div></footer>
-  <script src="/assets/js/shared.js?v=3" defer></script>
+  <script src="/assets/js/shared.js?v=4" defer></script>
   <script>
     (function () { var loaded = false; function loadGA() { if (loaded) return; loaded = true; var s = document.createElement('script'); s.src = 'https://www.googletagmanager.com/gtag/js?id=G-939TE05121'; s.async = true; document.head.appendChild(s); window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('consent', 'default', { analytics_storage: window.hfsConsentAll ? 'granted' : 'denied', ad_storage: window.hfsConsentAll ? 'granted' : 'denied', ad_user_data: window.hfsConsentAll ? 'granted' : 'denied', ad_personalization: window.hfsConsentAll ? 'granted' : 'denied' }); gtag('js', new Date()); gtag('config', 'G-939TE05121', { 'transport_type': 'beacon', 'send_page_view': true }); window.gtag = gtag; } window.addEventListener('scroll', loadGA, { once: true, passive: true }); window.addEventListener('click', loadGA, { once: true, passive: true }); window.addEventListener('touchstart', loadGA, { once: true, passive: true }); setTimeout(loadGA, 5000); })();
   </script>
@@ -444,6 +448,7 @@
       var el = document.getElementById('kbRow' + ri);
       row.forEach(function (ch) {
         var btn = document.createElement('button');
+        btn.type = 'button';
         btn.textContent = ch;
         btn.onclick = function () { typeKey(ch); };
         btn.style.cssText = 'min-width:36px;height:36px;border:1.5px solid var(--border);border-radius:5px;background:#fff;font-family:"Noto Sans Devanagari",sans-serif;font-size:1rem;cursor:pointer;padding:0 6px;color:var(--ink);transition:.15s';
@@ -462,13 +467,16 @@
       var t = out.textContent;
       if (t) out.textContent = Array.from(t).slice(0, -1).join('');
     }
-    async function copyKB() {
-      var txt = document.getElementById('kbOutput').textContent;
-      try { await navigator.clipboard.writeText(txt); } catch (e) { }
-      var btn = event.target; btn.textContent = '✓ Copied!'; setTimeout(function () { btn.textContent = '📋 Copy'; }, 2000);
+    function getKBText() {
+      var txt = document.getElementById('kbOutput').textContent.trim();
+      return txt === 'यहाँ टेक्स्ट दिखेगा...' ? '' : txt;
+    }
+    function copyKB(btn) {
+      var txt = getKBText();
+      if (txt && window.hfsCopy) window.hfsCopy(txt, btn, '📋 Copy');
     }
     function speakKB() {
-      var txt = document.getElementById('kbOutput').textContent;
+      var txt = getKBText();
       if (!txt) return;
       var u = new SpeechSynthesisUtterance(txt); u.lang = 'hi-IN'; u.rate = 0.9;
       window.speechSynthesis.speak(u);

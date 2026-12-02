@@ -29,7 +29,7 @@
   <link rel="canonical" href="https://hindifontstyle.co.in/tools/hindi-text-image">
   <link rel="icon" href="/assets/img/favicon/favicon.ico" sizes="any">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/css/style.css?v=4">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Noto+Sans+Devanagari:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -282,6 +282,8 @@
         <a href="/#generator">Generate Fonts →</a>
       </div></nav>
 
+  <main id="main-content">
+
   <div class="tool-hero">
     <div class="tool-hero-inner">
       <nav class="breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Hindi Text to Image</nav>
@@ -490,6 +492,8 @@
       data-ad-slot="3393187733"></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
+  </main>
+
   <footer role="contentinfo" class="">
       <div class="footer-inner">
         <div class="footer-top">
@@ -540,7 +544,7 @@
           <span>Fonts open-source · OFL &amp; Apache 2.0</span>
         </div>
       </div></footer>
-  <script src="/assets/js/shared.js?v=3" defer></script>
+  <script src="/assets/js/shared.js?v=4" defer></script>
   <script>
     (function () { var loaded = false; function loadGA() { if (loaded) return; loaded = true; var s = document.createElement('script'); s.src = 'https://www.googletagmanager.com/gtag/js?id=G-939TE05121'; s.async = true; document.head.appendChild(s); window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('consent', 'default', { analytics_storage: window.hfsConsentAll ? 'granted' : 'denied', ad_storage: window.hfsConsentAll ? 'granted' : 'denied', ad_user_data: window.hfsConsentAll ? 'granted' : 'denied', ad_personalization: window.hfsConsentAll ? 'granted' : 'denied' }); gtag('js', new Date()); gtag('config', 'G-939TE05121', { 'transport_type': 'beacon', 'send_page_view': true }); window.gtag = gtag; } window.addEventListener('scroll', loadGA, { once: true, passive: true }); window.addEventListener('click', loadGA, { once: true, passive: true }); window.addEventListener('touchstart', loadGA, { once: true, passive: true }); setTimeout(loadGA, 5000); })();
   </script>
@@ -563,44 +567,44 @@
       window._transparent = bg === 'transparent';
       renderPreview();
     }
-    async function renderPreview() {
+    async function drawTextCanvas(cv, bg) {
       var txt = document.getElementById('imgText').value || 'नमस्ते';
       var fam = document.getElementById('imgFont').value;
-      var size = parseInt(document.getElementById('imgSize').value);
+      var weight = document.getElementById('imgWeight') ? document.getElementById('imgWeight').value : 400;
+      var size = parseInt(document.getElementById('imgSize').value, 10) || 64;
       var tc = document.getElementById('imgTextColor').value;
-      var bg = window._transparent ? null : document.getElementById('imgBgColor').value;
       await loadGFont(fam);
-      try { await document.fonts.load((document.getElementById('imgWeight') || {value:400}).value + ' 40px "' + fam + '"', 'नमस्ते'); } catch (e) {}
+      try { await document.fonts.load(weight + ' 40px "' + fam + '"', txt); } catch (e) {}
       var lines = txt.split('\n');
-      var cv = document.getElementById('imgCanvas');
       var ctx = cv.getContext('2d');
-      ctx.font = (document.getElementById('imgWeight') ? document.getElementById('imgWeight').value : 400) + ' ' + size + 'px "' + fam + '", "Noto Sans Devanagari", sans-serif';
+      var fontSpec = weight + ' ' + size + 'px "' + fam + '", "Noto Sans Devanagari", sans-serif';
+      ctx.font = fontSpec;
       var maxW = lines.reduce(function (m, l) { return Math.max(m, ctx.measureText(l).width); }, 0);
+      var lineH = Math.round(size * 1.35);
       var pad = Math.round(size * 0.6);
-      cv.width = maxW + pad * 2;
-      cv.height = size * lines.length + pad * 2;
+      cv.width = Math.max(120, Math.ceil(maxW) + pad * 2);
+      cv.height = lineH * lines.length + pad * 2;
+      ctx.clearRect(0, 0, cv.width, cv.height);
       if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, cv.width, cv.height); }
-      ctx.clearRect && !bg && ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.font = (document.getElementById('imgWeight') ? document.getElementById('imgWeight').value : 400) + ' ' + size + 'px "' + fam + '", "Noto Sans Devanagari", sans-serif';
+      ctx.font = fontSpec;
       ctx.fillStyle = tc;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       lines.forEach(function (l, i) {
-        ctx.fillText(l, cv.width / 2, pad + size * (i + 0.5));
+        ctx.fillText(l, cv.width / 2, pad + lineH * (i + 0.5));
       });
     }
-    function downloadImg(transparent) {
-      var cv = document.getElementById('imgCanvas');
-      if (transparent) {
-        var tc = new OffscreenCanvas ? null : document.createElement('canvas');
-        var cv2 = document.createElement('canvas');
-        cv2.width = cv.width; cv2.height = cv.height;
-        var ctx2 = cv2.getContext('2d');
-        ctx2.drawImage(cv, 0, 0);
-      }
+    function renderPreview() {
+      var bg = window._transparent ? null : document.getElementById('imgBgColor').value;
+      return drawTextCanvas(document.getElementById('imgCanvas'), bg);
+    }
+    async function downloadImg(transparent) {
+      var cv = transparent ? document.createElement('canvas') : document.getElementById('imgCanvas');
+      var bg = transparent ? null : (window._transparent ? null : document.getElementById('imgBgColor').value);
+      await drawTextCanvas(cv, bg);
       var a = document.createElement('a');
       a.href = cv.toDataURL('image/png');
-      a.download = 'hindi-text-image.png';
+      a.download = transparent ? 'hindi-text-transparent.png' : 'hindi-text-image.png';
       a.click();
     }
     window._transparent = false;
